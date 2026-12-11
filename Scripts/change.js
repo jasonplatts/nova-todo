@@ -45,6 +45,7 @@ exports.Change = class Change {
     if ((itemA.name     == itemB.name) &&
         (itemA.line     == itemB.line) &&
         (itemA.column   == itemB.column) &&
+        (itemA.position == itemB.position) &&
         (itemA.comment  == itemB.comment)) {
       return true
     } else {
