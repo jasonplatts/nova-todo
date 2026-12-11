@@ -40,7 +40,7 @@ exports.DocumentSearch = class DocumentSearch {
     let range           = new Range(0, textDocument.length)
     let documentContent = textDocument.getTextInRange(range)
     let lines           = documentContent.split(textDocument.eol)
-    let documentMatches = this.searchLines(lines)
+    let documentMatches = this.searchLines(lines, textDocument.eol.length)
 
     documentMatches.forEach((listItem) => {
       listItem.path   = textDocument.path
@@ -55,9 +55,9 @@ exports.DocumentSearch = class DocumentSearch {
     array of ToDoListItem objects for a specific document. Accepts the
     entire contents of a document.
   */
-  searchLines(documentLines) {
+  searchLines(documentLines, lineEndingLength = 0) {
     let documentMatches          = []
-    let docmentLineStartPosition = 0
+    let documentLineStartPosition = 0
 
     for(let i = 0; i < documentLines.length; i++) {
       let lineMatches = this.searchLine(documentLines[i])
@@ -69,13 +69,13 @@ exports.DocumentSearch = class DocumentSearch {
         listItem.tag      = match.name
         listItem.line     = i + 1
         listItem.column   = match.column
-        listItem.position = docmentLineStartPosition + (match.column - 1)
+        listItem.position = documentLineStartPosition + (match.column - 1)
         listItem.comment  = match.comment
 
         documentMatches  = documentMatches.concat(listItem)
       })
 
-      docmentLineStartPosition += documentLines[i].length
+      documentLineStartPosition += documentLines[i].length + lineEndingLength
     }
 
     return documentMatches
